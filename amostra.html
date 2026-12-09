@@ -97,7 +97,7 @@
       // Endereço do formulário que recebe nome e e-mail (por exemplo, um
       // formulário do Formspree: https://formspree.io/f/xxxxxxx).
       // Enquanto estiver vazio, a página libera o PDF direto, sem pedir e-mail.
-      formEndpoint: "",
+      formEndpoint: "https://formspree.io/f/mnpvjapl",
 
       // Mesmo ID do Pixel do Meta usado na página principal (só números).
       // Ele só é ativado para quem já aceitou os cookies na página principal.
@@ -133,6 +133,7 @@
         bt.disabled = true; bt.textContent = 'Enviando…';
         var dados = new FormData(form);
         dados.append('origem', 'amostra-gratis');
+        dados.append('_subject', 'Novo pedido de amostra: ' + nome);
         if (location.search.length > 1) dados.append('utm', location.search.slice(1));
         fetch(CONFIG.formEndpoint, { method: 'POST', body: dados, headers: { 'Accept': 'application/json' } })
           .then(function (r) { if (!r.ok) throw new Error(r.status); lead(); liberar(); })
