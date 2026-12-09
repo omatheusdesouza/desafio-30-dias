@@ -370,19 +370,24 @@
     .relogio b{display:block;font-size:2rem;line-height:1;color:var(--couve);font-variant-numeric:tabular-nums}
     .relogio span{font-size:.82rem;color:var(--tinta-3);font-weight:600}
 
-    /* comparação */
-    .tres-op{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
-    .opcao{border-radius:var(--r-lg);padding:26px 24px;background:#fff;box-shadow:inset 0 0 0 2px var(--vidro-2)}
-    .opcao h3{font-size:1.3rem;margin-bottom:4px}
-    .opcao .rotulo{font-size:.9rem;font-weight:700;color:var(--tinta-3);margin:0 0 14px}
-    .opcao dl{margin:0}
-    .opcao dt{font-size:.82rem;font-weight:700;color:var(--tinta-3);margin-top:12px}
-    .opcao dd{margin:2px 0 0;font-weight:600;color:var(--tinta);line-height:1.4}
-    .opcao.nossa{background:var(--couve);box-shadow:none;transform:translateY(-8px)}
-    .opcao.nossa h3,.opcao.nossa dd{color:#fff}
-    .opcao.nossa .rotulo,.opcao.nossa dt{color:#a9c4b6}
-    .opcao.nossa .rotulo{color:var(--fita)}
-    @media (max-width:860px){.tres-op{grid-template-columns:1fr}.opcao.nossa{transform:none;order:-1}}
+    /* depoimentos */
+    .depos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .depo{background:#fff;border-radius:var(--r-lg);padding:24px;margin:0;box-shadow:0 1px 0 var(--vidro-2),0 18px 40px -26px rgba(23,64,44,.4)}
+    .depo blockquote{margin:0 0 16px;font-size:1.05rem;line-height:1.5;color:var(--tinta)}
+    .depo figcaption{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--tinta-3)}
+    .depo figcaption b{display:block;color:var(--couve);font-size:.98rem}
+    .depo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+
+    /* fotos reais */
+    .fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .fotos figure{margin:0}
+    .fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md);display:block;background:var(--vidro)}
+    .fotos figcaption{font-size:.9rem;color:var(--tinta-3);margin-top:8px}
+
+    /* botão no meio da página */
+    .cta-meio{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:40px}
+    .cta-meio p{margin:0;color:var(--tinta-2);font-size:.95rem;font-weight:600}
+    @media (max-width:560px){.cta-meio .btn{width:100%}}
 
     /* barra fixa de compra */
     .barra-compra{position:fixed;left:50%;bottom:14px;z-index:50;transform:translate(-50%,140%);width:min(680px,calc(100% - 20px));background:var(--couve);color:#fff;border-radius:18px;padding:10px 10px 10px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 44px -14px rgba(23,64,44,.7);transition:transform .3s ease}
@@ -589,14 +594,11 @@
             <div>
               <h3>Dentro do ebook</h3>
               <ul class="lista">
-                <li>Comece aqui em 10 minutos: o padrão mediterrâneo em 1 página</li>
-                <li>O prato: metade vegetais, ¼ grãos e leguminosas, ¼ proteína e um fio de azeite</li>
-                <li>Despensa da semana e tabela de trocas</li>
-                <li>As 4 semanas de plano, dia a dia</li>
-                <li>Marmita e freezer: o que congela, como porcionar e etiquetar</li>
-                <li>Comer fora, festa e dia corrido: como decidir, sem lista de proibições</li>
-                <li>Calendário de 30 dias com check-in de 1 linha por dia</li>
-                <li>Cozinha básica: arroz, feijão, frango, legumes e cada item do lote, passo a passo</li>
+                <li>Comece aqui: o padrão mediterrâneo em 1 página</li>
+                <li>As 4 semanas de plano, dia a dia, com calendário</li>
+                <li>Cozinha básica e cada item do lote, passo a passo</li>
+                <li>Marmita e freezer: o que congela e como etiquetar</li>
+                <li>Comer fora e dia corrido, sem lista de proibições</li>
               </ul>
             </div>
             <div>
@@ -631,7 +633,7 @@
           <div>
             <p class="dias">Dias 1 a 7</p>
             <h3>Base e rotina</h3>
-            <p>Você aprende o mecanismo que sustenta o desafio inteiro: o lote de domingo, a montagem das marmitas e a sobra inteligente, em que o que você cozinha hoje já entra no plano de amanhã. Sabores familiares de arroz, feijão, frango e legumes de feira.</p>
+            <p>O lote de domingo, a montagem das marmitas e a sobra que vira o prato de amanhã, com arroz, feijão, frango e legumes de feira.</p>
             <dl><dt>Foco</dt><dd>Lote de domingo e lote curto de quarta</dd><dt>Na mesa</dt><dd>Marmitas completas, sopas que congelam bem e omeletes rápidas</dd></dl>
           </div>
           <div class="amostra"><span class="etq mao">amostra</span><h4>Sopa de abóbora com frango e gengibre</h4><p>Cremosa, de uma panela só, rende o almoço e ainda sobra para o freezer. No ebook, vem com quantidades, preparo e a troca para quando a abóbora estiver cara.</p></div>
@@ -640,7 +642,7 @@
           <div>
             <p class="dias">Dias 8 a 14</p>
             <h3>Peixe e leguminosas</h3>
-            <p>O peixe ganha mais espaço e as leguminosas se alternam ao longo da semana, sem repetir o mesmo prato todo dia. O lote continua igual; mudam a combinação, o molho e o aproveitamento de um dia para o outro.</p>
+            <p>Mais peixe e leguminosas alternadas, sem repetir o prato. O lote é o mesmo; mudam a combinação e o molho.</p>
             <dl><dt>Foco</dt><dd>Variar a proteína sem complicar a compra</dd><dt>Na mesa</dt><dd>Peixe assado, marmitas com leguminosas e sopas de aproveitamento</dd></dl>
           </div>
           <div class="amostra"><span class="etq mao">amostra</span><h4>Sopa de lentilha com cenoura e cominho</h4><p>Um jantar simples, feito a partir do lote da semana e pensado para congelar bem. Quantidades, tempos e variações estão no ebook.</p></div>
@@ -649,7 +651,7 @@
           <div>
             <p class="dias">Dias 15 a 21</p>
             <h3>Variedade sem gastar mais</h3>
-            <p>A mesma despensa em combinações diferentes. Variedade não vem de comprar ingrediente novo todo dia, e sim de mudar o corte, o molho e a ordem das preparações, usando o lote de um dia como base do próximo.</p>
+            <p>A mesma despensa em combinações novas: muda o corte, o molho e a ordem, não a lista de compras.</p>
             <dl><dt>Foco</dt><dd>Reaproveitar sem parecer repetição</dd><dt>Na mesa</dt><dd>Recheados de forno, purês, massas com molho caseiro e caldos</dd></dl>
           </div>
           <div class="amostra"><span class="etq mao">amostra</span><h4>Abobrinha recheada do reaproveitamento</h4><p>A sobra de um almoço vira o recheio de um jantar novo, gratinado no forno. Nada se perde e nenhum dia tem gosto de sobra.</p></div>
@@ -658,12 +660,12 @@
           <div>
             <p class="dias">Dias 22 a 30</p>
             <h3>Manter depois dos 30 dias</h3>
-            <p>Você passa a montar o próprio cardápio com o modelo das semanas anteriores: uma proteína, uma leguminosa, um grão e vegetais, mais um molho para amarrar. Os dias finais são para repetir seus favoritos e seguir sozinho.</p>
+            <p>Você monta o próprio cardápio com o modelo das semanas anteriores e repete os seus favoritos nos dias finais.</p>
             <dl><dt>Foco</dt><dd>Autonomia para montar a sua semana</dd><dt>Na mesa</dt><dd>A marmita coringa montada por você e os seus favoritos</dd></dl>
           </div>
           <div class="amostra"><span class="etq mao">amostra</span><h4>Feijão tropeiro leve com couve e ovo</h4><p>Uma versão leve do clássico mineiro, feita em 15 minutos com o feijão do lote, couve e ovo. Medidas e passo a passo no ebook.</p></div>
         </div>
-        <p class="so-pdf">As 60 receitas completas, com quantidades em g e ml, preparo, tempos, conservação e trocas, o plano dia a dia dos 30 dias e as 4 listas de compras ficam no PDF que você recebe depois da compra.</p>
+        <p class="so-pdf">As 60 receitas completas, o plano dia a dia e as 4 listas de compras estão no PDF. Quer testar antes? <a href="amostra.html">Baixe grátis 3 marmitas da Semana 1</a>.</p>
       </div>
     </section>
 
@@ -674,10 +676,14 @@
           <h2 id="t-bonus">4 bônus para as dúvidas de quem vai para a cozinha</h2>
         </div>
         <div class="bonus">
-          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="10" y="7" width="12" height="6" rx="1.5" fill="currentColor"/><g fill="currentColor"><circle cx="11" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><circle cx="21" cy="18" r="1.6"/><circle cx="11" cy="23.5" r="1.6"/><circle cx="16" cy="23.5" r="1.6"/><circle cx="21" cy="23.5" r="1.6"/></g></svg></span><span class="obj mao">“Será que fica caro?”</span><h3>Calculadora do custo da marmita</h3><p>Anote o preço que pagou em cada item e veja o custo por marmita e por semana, com os preços da sua cidade. Teste a versão interativa logo abaixo.</p></article>
-          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 11l2 2 4-4M10 19l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12h4M19 20h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="obj mao">“O que eu compro?”</span><h3>Listas de compras para imprimir</h3><p>As 4 listas do plano por setor, com quantidades em g e ml e a coluna “já tenho / falta”. Para levar no celular ou imprimir.</p></article>
-          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12 5l4 4 4-4M12 27l4-4 4 4M5 14.5l5.4-1.3-1.7-5.2M27 17.5l-5.4 1.3 1.7 5.2M8.7 24.4l1.7-5.2L5 17.9M23.3 7.6l-1.7 5.2 5.4 1.3"/></g></svg></span><span class="obj mao">“E se estragar?”</span><h3>Guia do freezer sem erro</h3><p>O que congela bem e o que não congela, potes de 400 ml, etiqueta com nome e data e a regra: geladeira 3 dias, freezer 30 dias, não recongele.</p></article>
-          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h20l-5-5M27 21H7l5 5"/></g></svg></span><span class="obj mao">“Não achei ou está caro.”</span><h3>Guia de trocas e despensa brasileira</h3><p>Sardinha no lugar do salmão, castanha-de-caju e amendoim no lugar de nozes, frutas da estação no lugar de berries, mais a despensa mínima e os 4 molhos base.</p></article>
+          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="10" y="7" width="12" height="6" rx="1.5" fill="currentColor"/><g fill="currentColor"><circle cx="11" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><circle cx="21" cy="18" r="1.6"/><circle cx="11" cy="23.5" r="1.6"/><circle cx="16" cy="23.5" r="1.6"/><circle cx="21" cy="23.5" r="1.6"/></g></svg></span><span class="obj mao">“Será que fica caro?”</span><h3>Calculadora do custo da marmita</h3><p>O custo por marmita com os preços da sua cidade. Teste logo abaixo.</p></article>
+          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 11l2 2 4-4M10 19l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12h4M19 20h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="obj mao">“O que eu compro?”</span><h3>Listas de compras para imprimir</h3><p>As 4 listas por setor do mercado, com a coluna “já tenho / falta”.</p></article>
+          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12 5l4 4 4-4M12 27l4-4 4 4M5 14.5l5.4-1.3-1.7-5.2M27 17.5l-5.4 1.3 1.7 5.2M8.7 24.4l1.7-5.2L5 17.9M23.3 7.6l-1.7 5.2 5.4 1.3"/></g></svg></span><span class="obj mao">“E se estragar?”</span><h3>Guia do freezer sem erro</h3><p>O que congela bem, como etiquetar e os prazos: geladeira 3 dias, freezer 30.</p></article>
+          <article><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h20l-5-5M27 21H7l5 5"/></g></svg></span><span class="obj mao">“Não achei ou está caro.”</span><h3>Guia de trocas e despensa brasileira</h3><p>Sardinha no lugar do salmão, amendoim no lugar de nozes, e a despensa mínima.</p></article>
+        </div>
+        <div class="cta-meio">
+          <a class="btn js-comprar" href="#oferta"><span>Quero o desafio por R$ <span data-preco>47</span></span></a>
+          <p><s class="de" data-lanc hidden>R$ <span data-preco-cheio>67</span></s> <span data-lanc hidden>Preço de lançamento até 31/12.</span> Pix ou cartão, garantia de 7 dias.</p>
         </div>
       </div>
     </section>
@@ -715,7 +721,11 @@
             <div class="paga" id="o-paga">Com esses números, o desafio se paga em 2 refeições.</div>
           </div>
         </div>
-        <p class="calc-nota">Com os seus números, não com promessa. No ebook, a calculadora vem como uma página para imprimir por semana, com espaço para anotar o preço de cada item da lista.</p>
+        <p class="calc-nota">Com os seus números, não com promessa. No ebook, a calculadora vem como uma página para imprimir por semana.</p>
+        <div class="cta-meio">
+          <a class="btn js-comprar" href="#oferta"><span>Quero o desafio por R$ <span data-preco>47</span></span></a>
+          <p><s class="de" data-lanc hidden>R$ <span data-preco-cheio>67</span></s> <span data-lanc hidden>Preço de lançamento até 31/12.</span> Pix ou cartão, garantia de 7 dias.</p>
+        </div>
       </div>
     </section>
 
@@ -746,41 +756,19 @@
       </div>
     </section>
 
-    <!-- COMPARAÇÃO -->
-    <section id="comparacao" class="vidro" aria-labelledby="t-compara">
+    <!-- DEPOIMENTOS (só aparece quando houver depoimentos reais no CONFIG) -->
+    <section id="depoimentos" class="vidro" aria-labelledby="t-depo" hidden>
       <div class="wrap">
-        <div class="cab-sec">
-          <h2 id="t-compara">Você não precisa de mais uma dieta. Precisa do almoço resolvido.</h2>
-        </div>
-        <div class="tres-op">
-          <article class="opcao">
-            <h3>Delivery todo dia</h3>
-            <p class="rotulo">Prático e caro</p>
-            <dl>
-              <dt>Custo</dt><dd>R$ 25 a R$ 40 por refeição</dd>
-              <dt>Decisão</dt><dd>Escolher o que comer toda vez</dd>
-              <dt>No prato</dt><dd>Você não sabe como foi feito</dd>
-            </dl>
-          </article>
-          <article class="opcao nossa">
-            <h3>Desafio 30 Dias</h3>
-            <p class="rotulo">Planejado e acessível</p>
-            <dl>
-              <dt>Custo</dt><dd>Comida de feira, faça a conta na calculadora acima</dd>
-              <dt>Decisão</dt><dd>Café, almoço e jantar já decididos por 30 dias</dd>
-              <dt>Tempo</dt><dd>2 dias de cozinha por semana, com lista pronta</dd>
-            </dl>
-          </article>
-          <article class="opcao">
-            <h3>Dieta da moda</h3>
-            <p class="rotulo">Restritiva e difícil de manter</p>
-            <dl>
-              <dt>Ingredientes</dt><dd>Muitas vezes importados ou caros</dd>
-              <dt>Rotina</dt><dd>Corta grupos de alimentos e cansa rápido</dd>
-              <dt>Comida brasileira</dt><dd>Arroz e feijão costumam ficar de fora</dd>
-            </dl>
-          </article>
-        </div>
+        <div class="cab-sec"><h2 id="t-depo">Quem já está fazendo o desafio</h2></div>
+        <div class="depos" id="lista-depos"></div>
+      </div>
+    </section>
+
+    <!-- FOTOS (só aparece quando houver fotos no CONFIG) -->
+    <section id="fotos" aria-labelledby="t-fotos" hidden>
+      <div class="wrap">
+        <div class="cab-sec"><h2 id="t-fotos">As marmitas do plano, de verdade</h2></div>
+        <div class="fotos" id="lista-fotos"></div>
       </div>
     </section>
 
@@ -843,6 +831,7 @@
         <div>
           <h2 id="t-final">O próximo domingo pode ser o seu primeiro lote.</h2>
           <p>Compre hoje, faça a lista da Semana 1 e chegue na segunda com o almoço pronto.</p>
+          <p class="amostra-link">Ainda em dúvida? <a href="amostra.html">Baixe a amostra grátis</a> com 3 receitas.</p>
         </div>
         <a class="btn js-comprar" href="#oferta"><span>Comprar o desafio por R$ <span data-preco>47</span></span></a>
       </div>
@@ -919,6 +908,16 @@
       // Quando preenchido, aparece o aviso de cookies e o Pixel só é ativado
       // para quem clicar em "Aceitar", como descrito na política de privacidade.
       metaPixelId: "",
+
+      // Depoimentos REAIS de compradores, com autorização por escrito.
+      // A seção só aparece quando houver pelo menos 1. Foto é opcional.
+      // Exemplo: { nome: "Ana", cidade: "Goiânia", texto: "...", foto: "img/ana.jpg" }
+      depoimentos: [],
+
+      // Fotos reais das marmitas (arquivos na pasta img/ do site).
+      // A seção só aparece quando houver pelo menos 1.
+      // Exemplo: { arquivo: "img/lote-domingo.jpg", legenda: "Lote de domingo pronto" }
+      fotos: [],
 
       // Valores de exemplo que aparecem na calculadora
       calculadora: { compra: 61.5, refeicoes: 8, delivery: 32, porSemana: 5 }
@@ -1032,7 +1031,32 @@
           atualizar();
         }, { threshold: 0 });
         alvo.forEach(function (a) { if (a[0]) io.observe(a[0]); });
+        var viuOferta = false;
+        new IntersectionObserver(function (es) {
+          if (!viuOferta && es[0].isIntersecting) { viuOferta = true; pixel('ViewContent', { content_name: 'Desafio 30 Dias', value: CONFIG.preco, currency: 'BRL' }); }
+        }, { threshold: .4 }).observe($('#oferta'));
         $$('[data-cookies]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(atualizar, 0); }); });
+      }
+
+      // depoimentos e fotos reais
+      var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+      if (CONFIG.depoimentos && CONFIG.depoimentos.length) {
+        var ld = $('#lista-depos');
+        CONFIG.depoimentos.forEach(function (d) {
+          var f = el('figure', 'depo'), q = el('blockquote', '', '“' + d.texto + '”'), c = el('figcaption');
+          if (d.foto) { var im = el('img'); im.src = d.foto; im.alt = ''; im.loading = 'lazy'; c.appendChild(im); }
+          var n = el('span'); n.appendChild(el('b', '', d.nome)); if (d.cidade) n.appendChild(document.createTextNode(d.cidade)); c.appendChild(n);
+          f.appendChild(q); f.appendChild(c); ld.appendChild(f);
+        });
+        $('#depoimentos').hidden = false;
+      }
+      if (CONFIG.fotos && CONFIG.fotos.length) {
+        var lf = $('#lista-fotos');
+        CONFIG.fotos.forEach(function (p) {
+          var f = el('figure'), im = el('img'); im.src = p.arquivo; im.alt = p.legenda || ''; im.loading = 'lazy';
+          f.appendChild(im); if (p.legenda) f.appendChild(el('figcaption', '', p.legenda)); lf.appendChild(f);
+        });
+        $('#fotos').hidden = false;
       }
 
       // semana interativa
