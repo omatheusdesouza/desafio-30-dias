@@ -370,13 +370,29 @@
     .relogio b{display:block;font-size:2rem;line-height:1;color:var(--couve);font-variant-numeric:tabular-nums}
     .relogio span{font-size:.82rem;color:var(--tinta-3);font-weight:600}
 
-    /* depoimentos */
-    .depos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-    .depo{background:#fff;border-radius:var(--r-lg);padding:24px;margin:0;box-shadow:0 1px 0 var(--vidro-2),0 18px 40px -26px rgba(23,64,44,.4)}
-    .depo blockquote{margin:0 0 16px;font-size:1.05rem;line-height:1.5;color:var(--tinta)}
-    .depo figcaption{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--tinta-3)}
-    .depo figcaption b{display:block;color:var(--couve);font-size:.98rem}
-    .depo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+    /* quem vive assim: benefícios */
+    .benef{background:var(--couve);color:#dcebe5}
+    .benef h2,.benef h3{color:#fff}
+    .benef .lead{color:#c9dfd3;margin-top:16px}
+    .benef-cab{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-bottom:48px}
+    .benef-fig{margin:0}
+    .benef-fig img{width:100%;height:auto;display:block;border-radius:var(--r-lg);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+    .numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .numeros article{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:24px 22px 20px;display:flex;flex-direction:column}
+    .numeros .n{font-weight:800;font-size:clamp(2.8rem,5vw,3.6rem);line-height:1;letter-spacing:-.04em;color:var(--abobora);margin:0 0 10px}
+    .numeros h3{font-size:1.08rem;line-height:1.25;margin-bottom:10px}
+    .numeros p{font-size:.94rem;line-height:1.5;color:#c9dfd3;margin:0 0 14px}
+    .numeros a{margin-top:auto;font-size:.8rem;color:#efe0b4;line-height:1.35}
+    .unesco{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:16px;background:var(--fita);color:var(--couve);border-radius:var(--r-lg);padding:24px 28px}
+    .unesco h3{color:var(--couve);font-size:1.2rem;margin-bottom:6px}
+    .unesco p{margin:0 0 6px;color:#3b4a3f}
+    .unesco a{color:var(--couve);font-weight:700;font-size:.9rem}
+    .u-selo{margin:0;width:96px;height:96px;border-radius:50%;border:3px solid var(--couve);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;letter-spacing:.04em;transform:rotate(-8deg)}
+    .ponte{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.3;color:#fff;max-width:36ch;margin:44px 0 18px}
+    .benef-nota{font-size:.82rem;color:#a9c4b6;max-width:90ch;margin:0}
+    @media (max-width:980px){.numeros{grid-template-columns:1fr 1fr}}
+    @media (max-width:820px){.benef-cab{grid-template-columns:1fr;gap:26px}}
+    @media (max-width:560px){.numeros{grid-template-columns:1fr}.unesco{grid-template-columns:1fr;gap:12px}.u-selo{width:76px;height:76px;font-size:.8rem}}
 
     /* fotos reais */
     .fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -495,6 +511,59 @@
           </div>
         </div>
         <p class="fecho">Não falta receita na internet. Falta alguém ter decidido a semana por você: o que comprar, o que cozinhar no domingo e o que cada sobra vira no dia seguinte. <b>É isso que o desafio faz.</b></p>
+      </div>
+    </section>
+
+    <!-- QUEM VIVE ASSIM: benefícios do padrão mediterrâneo -->
+    <section id="beneficios" class="benef" aria-labelledby="t-benef">
+      <div class="wrap">
+        <div class="benef-cab">
+          <div>
+            <span class="tag-lanc">Quem vive assim</span>
+            <h2 id="t-benef">O jeito de comer mais estudado do mundo</h2>
+            <p class="lead">Na Grécia, na Itália e na Espanha, o prato de todo dia é simples: verdura, feijão, peixe, azeite e a família na mesa. Há décadas a ciência acompanha quem come assim. Veja o que ela encontrou.</p>
+          </div>
+          <figure class="benef-fig"><img src="img/mesa.jpg" width="1100" height="706" alt="Ilustração de uma mesa mediterrânea com arroz e feijão, sardinhas, abóbora assada, tomates, limões e azeite" loading="lazy" /></figure>
+        </div>
+
+        <div class="numeros">
+          <article>
+            <p class="n">30%</p>
+            <h3>menos infartos, AVCs e mortes do coração</h3>
+            <p>Num estudo com 7.447 pessoas de alto risco na Espanha, quem seguiu o padrão mediterrâneo com azeite ou castanhas teve cerca de 30% menos desses eventos do que quem seguiu uma dieta pobre em gordura.</p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/23432189/" target="_blank" rel="noopener">PREDIMED, New England Journal of Medicine</a>
+          </article>
+          <article>
+            <p class="n">23%</p>
+            <h3>menor risco de morte por qualquer causa</h3>
+            <p>Mais de 25 mil mulheres foram acompanhadas por 25 anos nos Estados Unidos. As que mais comiam no estilo mediterrâneo tiveram risco 23% menor, com menos mortes por câncer e por doenças do coração.</p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38819819/" target="_blank" rel="noopener">Women’s Health Study, JAMA Network Open (2024)</a>
+          </article>
+          <article>
+            <p class="n">~50%</p>
+            <h3>menos casos novos de diabetes tipo 2</h3>
+            <p>Num grupo de 418 pessoas de alto risco, quem seguiu o padrão mediterrâneo teve cerca de metade dos casos novos de diabetes do grupo de comparação em 4 anos, sem contar calorias e sem mudança no peso.</p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/20929998/" target="_blank" rel="noopener">PREDIMED-Reus, Diabetes Care (2011)</a>
+          </article>
+          <article>
+            <p class="n">Nº 1</p>
+            <h3>melhor dieta geral, mais uma vez</h3>
+            <p>No ranking anual da U.S. News &amp; World Report, feito com especialistas em nutrição, o padrão mediterrâneo voltou a ficar em primeiro lugar em 2026, entre 38 dietas avaliadas.</p>
+            <a href="https://health.usnews.com/best-diet" target="_blank" rel="noopener">U.S. News Best Diets</a>
+          </article>
+        </div>
+
+        <div class="unesco">
+          <p class="u-selo" aria-hidden="true">UNESCO</p>
+          <div>
+            <h3>Patrimônio Cultural Imaterial da Humanidade</h3>
+            <p>Desde 2010, a UNESCO reconhece a dieta mediterrânea como patrimônio da humanidade: um jeito de plantar, cozinhar e, principalmente, comer junto. Hoje o título é compartilhado por 7 países.</p>
+            <a href="https://ich.unesco.org/en/lists?RL=00884" target="_blank" rel="noopener">Ver na UNESCO</a>
+          </div>
+        </div>
+
+        <p class="ponte">O Desafio 30 Dias traz esse padrão para a feira brasileira: feijão como base, sardinha no lugar do salmão e azeite na medida certa.</p>
+        <p class="benef-nota">Os números acima vêm de estudos científicos sobre o padrão alimentar mediterrâneo, feitos com grupos específicos de pessoas. Não são uma promessa de resultado do Desafio 30 Dias, que é um guia de organização de refeições e não substitui acompanhamento médico ou nutricional.</p>
       </div>
     </section>
 
@@ -756,14 +825,6 @@
       </div>
     </section>
 
-    <!-- DEPOIMENTOS (só aparece quando houver depoimentos reais no CONFIG) -->
-    <section id="depoimentos" class="vidro" aria-labelledby="t-depo" hidden>
-      <div class="wrap">
-        <div class="cab-sec"><h2 id="t-depo">Quem já está fazendo o desafio</h2></div>
-        <div class="depos" id="lista-depos"></div>
-      </div>
-    </section>
-
     <!-- FOTOS (só aparece quando houver fotos no CONFIG) -->
     <section id="fotos" aria-labelledby="t-fotos" hidden>
       <div class="wrap">
@@ -907,12 +968,7 @@
       // ID do Pixel do Meta (só números). Opcional, mas necessário para anúncios.
       // Quando preenchido, aparece o aviso de cookies e o Pixel só é ativado
       // para quem clicar em "Aceitar", como descrito na política de privacidade.
-      metaPixelId: "",
-
-      // Depoimentos REAIS de compradores, com autorização por escrito.
-      // A seção só aparece quando houver pelo menos 1. Foto é opcional.
-      // Exemplo: { nome: "Ana", cidade: "Goiânia", texto: "...", foto: "img/ana.jpg" }
-      depoimentos: [],
+      metaPixelId: "1178995611658367",
 
       // Fotos reais das marmitas (arquivos na pasta img/ do site).
       // A seção só aparece quando houver pelo menos 1.
@@ -1038,18 +1094,8 @@
         $$('[data-cookies]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(atualizar, 0); }); });
       }
 
-      // depoimentos e fotos reais
+      // fotos reais
       var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
-      if (CONFIG.depoimentos && CONFIG.depoimentos.length) {
-        var ld = $('#lista-depos');
-        CONFIG.depoimentos.forEach(function (d) {
-          var f = el('figure', 'depo'), q = el('blockquote', '', '“' + d.texto + '”'), c = el('figcaption');
-          if (d.foto) { var im = el('img'); im.src = d.foto; im.alt = ''; im.loading = 'lazy'; c.appendChild(im); }
-          var n = el('span'); n.appendChild(el('b', '', d.nome)); if (d.cidade) n.appendChild(document.createTextNode(d.cidade)); c.appendChild(n);
-          f.appendChild(q); f.appendChild(c); ld.appendChild(f);
-        });
-        $('#depoimentos').hidden = false;
-      }
       if (CONFIG.fotos && CONFIG.fotos.length) {
         var lf = $('#lista-fotos');
         CONFIG.fotos.forEach(function (p) {
